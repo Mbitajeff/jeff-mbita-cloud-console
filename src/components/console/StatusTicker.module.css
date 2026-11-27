@@ -1,0 +1,44 @@
+.ticker {
+  display: flex;
+  align-items: center;
+  height: 26px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--glass-line);
+  /* fade the text in and out at the edges */
+  mask-image: linear-gradient(90deg, transparent, #000 40px, #000 calc(100% - 40px), transparent);
+}
+
+.track {
+  display: flex;
+  gap: 44px;
+  width: max-content;
+  font: 500 11px var(--font-mono);
+  color: var(--text-3);
+  animation: scroll 60s linear infinite;
+}
+
+.ticker:hover .track {
+  animation-play-state: paused;
+}
+
+.line {
+  display: inline-flex;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.ok {
+  color: var(--color-ok);
+}
+
+@keyframes scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
+  }
+}

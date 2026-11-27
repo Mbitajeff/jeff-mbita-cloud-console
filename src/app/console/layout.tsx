@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ExperienceHeader } from "@/components/ExperienceHeader";
 import { ConsoleSidebar } from "@/components/console/ConsoleSidebar";
+import { StatusTicker } from "@/components/console/StatusTicker";
+import { SystemOnline } from "@/components/console/SystemOnline";
 import styles from "./layout.module.css";
 
 export const metadata: Metadata = {
@@ -12,7 +14,10 @@ export const metadata: Metadata = {
 export default function ConsoleLayout({ children }: { children: ReactNode }) {
   return (
     <div className={styles.shell}>
-      <ExperienceHeader name="Cloud Console" />
+      <ExperienceHeader name="Cloud Console">
+        <SystemOnline />
+      </ExperienceHeader>
+      <StatusTicker />
       <div className={styles.body}>
         <ConsoleSidebar />
         <main className={styles.main}>{children}</main>
