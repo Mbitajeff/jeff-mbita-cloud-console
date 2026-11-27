@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ExperienceHeader } from "@/components/ExperienceHeader";
 import { Chapter } from "@/components/journey/Chapter";
+import { JourneyIntro } from "@/components/journey/JourneyIntro";
 import { JourneySide } from "@/components/journey/JourneySide";
 import { chapters } from "@/data/journey";
 import styles from "./page.module.css";
@@ -20,6 +21,7 @@ export default function JourneyPage() {
       <main className={styles.wrap}>
         <JourneySide />
         <div className={styles.list}>
+          <JourneyIntro />
           {chapters.map((chapter) => (
             <Chapter key={chapter.id} chapter={chapter} />
           ))}
