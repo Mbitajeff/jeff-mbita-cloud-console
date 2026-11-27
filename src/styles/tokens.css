@@ -1,0 +1,74 @@
+/*
+ * Design tokens. Every colour, size and radius in the site comes from here.
+ * Palette follows aws.amazon.com and AWS Cloudscape: ink and off-white,
+ * AWS blue for links, AWS orange only as a single accent.
+ * Dark is the default; [data-theme="light"] on <html> switches to light.
+ */
+
+:root {
+  /* surfaces */
+  --color-bg: #0f141a;
+  --color-bg-raised: #161d26;
+  --color-line: rgba(255, 255, 255, 0.09);
+  --color-hover: rgba(255, 255, 255, 0.06);
+  --color-field: rgba(0, 0, 0, 0.25);
+  --color-scrim: rgba(5, 8, 12, 0.7);
+
+  /* text, from strongest to quietest */
+  --text-1: #f2f3f3;
+  --text-2: #d5dbdb;
+  --text-3: #a9b2bc;
+  --text-4: #7d8998;
+
+  /* meaning */
+  --color-link: #539fe5;
+  --color-accent: #ff9900; /* AWS Smile orange: fills and buttons */
+  --color-accent-ink: #ff9900; /* orange used as text or icon colour */
+  --color-accent-text: #ffb84d;
+  --color-ok: #29ad32;
+  --color-danger: #ff5f57;
+  --color-on-accent: #0f141a; /* text that sits on an orange fill */
+
+  /* type scale */
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --fs-display: 26px;
+  --fs-h2: 16px;
+  --fs-h3: 14.5px;
+  --fs-body: 14px;
+  --fs-meta: 12.5px;
+  --fs-label: 11px;
+
+  /* shape */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 14px;
+  --radius-xl: 16px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --color-bg: #f6f6f4;
+  --color-bg-raised: #ffffff;
+  --color-line: rgba(15, 20, 26, 0.09);
+  --color-hover: rgba(15, 20, 26, 0.045);
+  --color-field: #ffffff;
+  --color-scrim: rgba(15, 20, 26, 0.22);
+
+  --text-1: #0f141a;
+  --text-2: #353c46;
+  --text-3: #5b6470;
+  --text-4: #646d78;
+
+  --color-link: #0a67c1;
+  --color-accent-ink: #b34d00; /* darker orange so text passes 4.5:1 contrast */
+  --color-accent-text: #a84700;
+  --color-ok: #037f0c;
+
+  color-scheme: light;
+}
