@@ -62,7 +62,18 @@ export function ChapterMedia({ media }: { media: Media }) {
         </dl>
       );
 
-    // The film has its own component; the closing links come next.
+    case "repo":
+      return (
+        <a href={media.url} target="_blank" rel="noopener noreferrer" className={styles.repo}>
+          <span className={styles.repoMeta}>
+            {media.version} · {media.license}
+          </span>
+          <span className={styles.repoName}>{media.name}</span>
+          <span className={styles.repoText}>{media.text} ↗</span>
+        </a>
+      );
+
+    // The film has its own component, FilmCard.
     default:
       return null;
   }

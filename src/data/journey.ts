@@ -17,7 +17,7 @@ export type ChapterMedia =
   | { kind: "badge"; src: string; label: string; url: string }
   | { kind: "metrics"; items: { value: string; label: string }[] }
   | { kind: "film"; url: string; poster: { src: string; alt: string }; still: { src: string; alt: string }; credit: string; length: string }
-  | { kind: "links" };
+  | { kind: "repo"; name: string; url: string; version: string; license: string; text: string };
 
 export interface Chapter {
   id: string;
@@ -162,6 +162,13 @@ export const chapters: Chapter[] = [
       "In November I released claude-code-governance-kit, open-source guardrails for teams adopting AI coding agents.",
       "Different systems, same instinct: measure, secure, improve. And I'm still learning.",
     ],
-    media: { kind: "links" },
+    media: {
+      kind: "repo",
+      name: "claude-code-governance-kit",
+      url: "https://github.com/Mbitajeff/claude-code-governance-kit",
+      version: "v0.1.1",
+      license: "MIT",
+      text: "Guardrails for AI coding agents",
+    },
   },
 ];
