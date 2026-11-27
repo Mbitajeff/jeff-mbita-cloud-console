@@ -18,12 +18,21 @@
   color: var(--text-2);
   font: 500 13px / 32px var(--font-sans);
   text-decoration: none;
+  transition:
+    color 0.15s ease,
+    background 0.15s ease;
 }
 
 .link:hover,
 .link:focus-visible {
   color: var(--text-1);
   background: var(--color-hover);
+}
+
+.link[aria-current="location"] {
+  color: var(--text-1);
+  background: var(--color-hover);
+  box-shadow: inset 0 -2px 0 var(--color-accent);
 }
 
 @media (max-width: 720px) {
