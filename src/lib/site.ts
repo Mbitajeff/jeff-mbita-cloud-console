@@ -8,6 +8,7 @@ export const site = {
   currentRole: "Data Analyst at CCI Global",
   location: "Nairobi, Kenya",
   tagline: "From control systems to cloud systems.",
+  photo: "/profile/jeff-mbita.jpg",
   description:
     "Cloud Solutions Architect and Data Analyst in Nairobi. I design, automate and secure systems on AWS.",
   links: {
