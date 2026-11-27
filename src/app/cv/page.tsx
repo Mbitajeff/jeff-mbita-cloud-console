@@ -5,6 +5,7 @@ import { CvNav } from "@/components/cv/CvNav";
 import { Education } from "@/components/cv/Education";
 import { Experience } from "@/components/cv/Experience";
 import { Profile } from "@/components/cv/Profile";
+import { Projects } from "@/components/cv/Projects";
 import { Skills } from "@/components/cv/Skills";
 import styles from "./page.module.css";
 
@@ -25,6 +26,7 @@ export default function CvPage() {
         <Education />
         <Certifications />
         <Skills />
+        <Projects />
       </main>
     </>
   );
