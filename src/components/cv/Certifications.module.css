@@ -1,0 +1,134 @@
+.intro {
+  margin: -12px 0 24px;
+  font-size: 13.5px;
+  color: var(--text-3);
+}
+
+.group + .group {
+  margin-top: 22px;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--text-1);
+  cursor: pointer;
+  list-style: none;
+}
+
+.summary::-webkit-details-marker {
+  display: none;
+}
+
+.chevron {
+  display: inline-block;
+  width: 12px;
+  color: var(--text-3);
+  font-size: 16px;
+  line-height: 1;
+  transition: transform 0.2s var(--ease-out);
+}
+
+.group[open] .chevron {
+  transform: rotate(90deg);
+}
+
+.count {
+  padding: 1px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--color-line);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-3);
+}
+
+.grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.card {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  height: 100%;
+  padding: 12px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-line);
+  text-decoration: none;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.card:hover {
+  background: var(--color-hover);
+  border-color: var(--glass-line);
+}
+
+.badge {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  object-fit: contain;
+}
+
+.mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--color-hover);
+  font: 700 11px var(--font-mono);
+  color: var(--text-2);
+}
+
+.text {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.name {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-1);
+}
+
+.meta {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.verify,
+.listed {
+  margin-top: 2px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.verify {
+  color: var(--color-link);
+}
+
+.listed {
+  color: var(--text-3);
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
