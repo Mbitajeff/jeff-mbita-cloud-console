@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { createGuardianAudio, playGuardianRun, type GuardianAudio } from "./gridGuardianSound";
 import styles from "./GridGuardian.module.css";
 
 /** One run of the animation, in milliseconds. It replays after this, until paused. */
@@ -10,17 +11,49 @@ const LOOP_MS = 14200;
  * The Grid Guardian: an armoured engineer walks a power line, turning each pylon
  * into a cloud server, then raises a least-privilege shield to block a prompt
  * injection. Pure SVG and CSS. Visitors who reduce motion see the final frame.
+ * Sound is off until a visitor turns it on.
  */
 export function GridGuardian() {
   const [run, setRun] = useState(0);
   const [paused, setPaused] = useState(false);
+  const [sound, setSound] = useState(false);
+  const audio = useRef<GuardianAudio | null>(null);
 
-  // Replay from the start every loop while playing.
+  // Replay from the start at the end of each run while playing.
   useEffect(() => {
     if (paused) return;
-    const timer = window.setInterval(() => setRun((n) => n + 1), LOOP_MS);
-    return () => window.clearInterval(timer);
-  }, [paused]);
+    const timer = window.setTimeout(() => setRun((n) => n + 1), LOOP_MS);
+    return () => window.clearTimeout(timer);
+  }, [paused, run]);
+
+  // Play the soundtrack alongside each run.
+  useEffect(() => {
+    if (!sound || paused || !audio.current) return;
+    const track = playGuardianRun(audio.current);
+    return () => track.disconnect();
+  }, [sound, paused, run]);
+
+  // Release the audio device when leaving the page.
+  useEffect(() => () => void audio.current?.context.close(), []);
+
+  const togglePlay = () => {
+    // Playing again starts from the beginning so sound and picture stay in step.
+    if (paused) setRun((n) => n + 1);
+    setPaused(!paused);
+  };
+
+  const toggleSound = () => {
+    if (sound) {
+      setSound(false);
+      return;
+    }
+    audio.current ??= createGuardianAudio();
+    if (!audio.current) return;
+    void audio.current.context.resume();
+    setSound(true);
+    setPaused(false);
+    setRun((n) => n + 1);
+  };
 
   return (
     <figure className={styles.figure}>
@@ -80,8 +113,11 @@ export function GridGuardian() {
         </g>
         </svg>
         <div className={styles.controls}>
-          <button type="button" className={styles.control} onClick={() => setPaused((p) => !p)} aria-pressed={paused}>
+          <button type="button" className={styles.control} onClick={togglePlay} aria-pressed={paused}>
             {paused ? "Play intro" : "Pause intro"}
+          </button>
+          <button type="button" className={styles.control} onClick={toggleSound} aria-pressed={sound}>
+            {sound ? "Mute" : "Enable sound"}
           </button>
         </div>
       </div>
