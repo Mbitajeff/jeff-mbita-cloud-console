@@ -13,14 +13,114 @@
   letter-spacing: 0.04em;
   color: var(--color-ok);
   white-space: nowrap;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.pill:hover {
+  background: color-mix(in srgb, var(--color-ok) 16%, transparent);
 }
 
 .dot {
+  flex: none;
   width: 7px;
   height: 7px;
   border-radius: 50%;
   background: var(--color-ok);
   animation: pulse 1.8s ease-in-out infinite;
+}
+
+/* The status panel */
+.dialog {
+  width: min(480px, calc(100% - 40px));
+  max-height: 88vh;
+  margin: auto;
+  padding: 22px;
+  color: var(--text-1);
+  background: linear-gradient(var(--glass), var(--glass)), var(--glass-modal-tint);
+}
+
+.dialog::backdrop {
+  background: var(--color-scrim);
+  backdrop-filter: blur(6px);
+}
+
+.dialog[open] {
+  animation: rise 0.2s var(--ease-out);
+}
+
+.head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  font: 700 15px var(--font-mono);
+  color: var(--color-ok);
+}
+
+.title .dot {
+  width: 8px;
+  height: 8px;
+}
+
+.note {
+  margin: 4px 0 0;
+  font-size: 12px;
+  font-style: italic;
+  color: var(--text-3);
+}
+
+.close {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--color-line);
+  border-radius: 7px;
+  background: transparent;
+  font-size: 18px;
+  line-height: 1;
+  color: var(--text-2);
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--color-hover);
+  color: var(--text-1);
+}
+
+.rows {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 6px;
+  font: 500 12px var(--font-mono);
+}
+
+.row dt {
+  color: var(--text-1);
+}
+
+.row dd {
+  margin: 0;
+  font-weight: 700;
+  color: var(--color-ok);
 }
 
 @keyframes pulse {
@@ -29,16 +129,26 @@
   }
 }
 
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
 @media (max-width: 520px) {
   .pill {
     padding: 0 9px;
-    font-size: 0;
-    gap: 0;
+  }
+
+  .text {
+    display: none;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .dot {
+  .dot,
+  .dialog[open] {
     animation: none;
   }
 }
