@@ -2,10 +2,18 @@
  * My Journey, in true date order.
  * Each chapter has one kind of media; images live in public/journey/.
  */
+/** A photo in public/journey/, with its pixel size so the page does not jump while it loads. */
+export interface JourneyImage {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+}
+
 export type ChapterMedia =
   | { kind: "diagram" }
-  | { kind: "photo"; src: string; alt: string }
-  | { kind: "photos"; images: { src: string; alt: string }[] }
+  | { kind: "photo"; image: JourneyImage }
+  | { kind: "photos"; images: JourneyImage[] }
   | { kind: "badge"; src: string; label: string; url: string }
   | { kind: "metrics"; items: { value: string; label: string }[] }
   | { kind: "film"; url: string; poster: { src: string; alt: string }; still: { src: string; alt: string }; credit: string; length: string }
@@ -46,7 +54,10 @@ export const chapters: Chapter[] = [
       "My first engineering role was an internship at Kenya Power's E-plant Depot. I maintained and troubleshot electrical equipment, tested and repaired transformers and supported upgrades and new installations.",
       "Working on real infrastructure taught me that reliability and safety are designed in, not added later.",
     ],
-    media: { kind: "photo", src: "/journey/kenya-power.jpg", alt: "Jeff on site at Kenya Power in a hard hat, 2023" },
+    media: {
+      kind: "photo",
+      image: { src: "/journey/kenya-power.jpg", alt: "Jeff on site at Kenya Power in a hard hat, 2023", width: 443, height: 911 },
+    },
     caption: "On site at Kenya Power, 2023.",
   },
   {
@@ -89,7 +100,10 @@ export const chapters: Chapter[] = [
     paragraphs: [
       "From December 2024 to February 2025 I was a DevOps and cloud engineer at E&M Technology House, provisioning AWS with Terraform and cutting clients' total cost of ownership by 40%, with zero-downtime cutovers for retail and healthcare clients.",
     ],
-    media: { kind: "photo", src: "/journey/em-team.jpg", alt: "Jeff with the team at E&M Technology House" },
+    media: {
+      kind: "photo",
+      image: { src: "/journey/em-team.jpg", alt: "Jeff with the team at E&M Technology House", width: 683, height: 911 },
+    },
     caption: "At E&M Technology House as a cloud engineer.",
   },
   {
@@ -103,8 +117,8 @@ export const chapters: Chapter[] = [
     media: {
       kind: "photos",
       images: [
-        { src: "/journey/aws-keynote.jpg", alt: "The AWS CTO's keynote at AWS Data and AI Day, Nairobi" },
-        { src: "/journey/community-day.jpg", alt: "Jeff at AWS Community Day at Zetech University" },
+        { src: "/journey/aws-keynote.jpg", alt: "The AWS CTO's keynote at AWS Data and AI Day, Nairobi", width: 1100, height: 619 },
+        { src: "/journey/community-day.jpg", alt: "Jeff at AWS Community Day at Zetech University", width: 825, height: 1100 },
       ],
     },
     caption: "AWS Data & AI Day, Nairobi, June 2025, and AWS Community Day at Zetech University with AWS Cloud Clubs, 2025.",
