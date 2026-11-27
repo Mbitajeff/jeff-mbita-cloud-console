@@ -7,6 +7,8 @@ export const site = {
   title: "Cloud Solutions Architect",
   currentRole: "Data Analyst at CCI Global",
   location: "Nairobi, Kenya",
+  email: "jeffmbita69@gmail.com",
+  availability: "Open to remote, hybrid or on-site roles",
   tagline: "From control systems to cloud systems.",
   photo: "/profile/jeff-mbita.jpg",
   description:

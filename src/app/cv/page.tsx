@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ExperienceHeader } from "@/components/ExperienceHeader";
 import { Certifications } from "@/components/cv/Certifications";
+import { Contact } from "@/components/cv/Contact";
 import { CvNav } from "@/components/cv/CvNav";
 import { Education } from "@/components/cv/Education";
 import { Experience } from "@/components/cv/Experience";
@@ -27,6 +28,7 @@ export default function CvPage() {
         <Certifications />
         <Skills />
         <Projects />
+        <Contact />
       </main>
     </>
   );
