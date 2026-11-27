@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: "Jeff Mbita | Cloud Solutions Architect",
-  description:
-    "Cloud Solutions Architect and Data Analyst in Nairobi. From control systems to cloud systems.",
+  title: `${site.name} | ${site.title}`,
+  description: site.description,
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
