@@ -1,0 +1,23 @@
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: 52px;
+  /* room on the right for the fixed theme and menu buttons */
+  padding: 0 120px 0 24px;
+  border-bottom: 1px solid var(--glass-line);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-1);
+  white-space: nowrap;
+}
+
+.owner {
+  color: var(--color-accent-ink);
+}

@@ -1,8 +1,14 @@
-export default function Home() {
+import { ExperienceHeader } from "@/components/ExperienceHeader";
+import { Hero } from "@/components/landing/Hero";
+import styles from "./page.module.css";
+
+export default function LandingPage() {
   return (
-    <main style={{ padding: 32 }}>
-      <h1>Jeff Mbita</h1>
-      <p>From control systems to cloud systems. Site under construction.</p>
-    </main>
+    <>
+      <ExperienceHeader name="Home" />
+      <main className={styles.main}>
+        <Hero />
+      </main>
+    </>
   );
 }
