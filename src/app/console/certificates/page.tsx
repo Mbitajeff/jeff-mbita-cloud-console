@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { ConsolePageHeader } from "@/components/console/ConsolePageHeader";
+import { CredentialTracker } from "@/components/console/CredentialTracker";
 import { allCertifications, certificationGroups, hasIssuerVerification } from "@/data/certifications";
 import { formatMonth } from "@/lib/format";
 import views from "../views.module.css";
@@ -11,6 +12,7 @@ export const metadata: Metadata = { title: "Certificates" };
 export default function CertificatesPage() {
   return (
     <>
+      <CredentialTracker />
       <ConsolePageHeader title="Certificates" subtitle={`${allCertifications.length} credentials. Select one to verify it.`} />
       {certificationGroups.map((group) => (
         <details key={group.label} className={views.group} open={!group.collapsed}>
@@ -26,7 +28,7 @@ export default function CertificatesPage() {
               const verified = hasIssuerVerification(cert.url);
               return (
                 <li key={cert.name}>
-                  <a href={cert.url} target="_blank" rel="noopener noreferrer" className={`glass ${styles.card}`}>
+                  <a href={cert.url} target="_blank" rel="noopener noreferrer" className={`glass ${styles.card}`} data-credential>
                     {cert.image ? (
                       <Image src={cert.image} alt="" width={64} height={64} className={styles.badge} />
                     ) : (

@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { chapters } from "@/data/journey";
+import { unlock } from "@/lib/achievements";
 import styles from "./JourneyNav.module.css";
 
 /** How far down the viewport a chapter must reach to count as the one being read. */
@@ -36,6 +37,11 @@ export function JourneyNav() {
       window.removeEventListener("resize", update);
     };
   }, []);
+
+  // Storyteller: reached the last chapter.
+  useEffect(() => {
+    if (active === chapters[chapters.length - 1].id) unlock("storyteller");
+  }, [active]);
 
   // Mark the chapter itself too, so its year lights up.
   useEffect(() => {

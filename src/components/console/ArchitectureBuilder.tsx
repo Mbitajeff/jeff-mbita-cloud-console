@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { builderIcons, builderServices, builderTemplates, type BuilderService } from "@/data/builder";
+import { unlock } from "@/lib/achievements";
 import { connect, reviewDesign, type Feedback, type Link } from "@/lib/builder";
 import { icons } from "@/lib/icons";
 import styles from "./ArchitectureBuilder.module.css";
@@ -40,6 +41,10 @@ export function ArchitectureBuilder() {
   const checks = reviewDesign(placed, links);
   const score = checks.filter((c) => c.ok).length;
   const ring = 2 * Math.PI * 15.5;
+
+  useEffect(() => {
+    if (score === 6) unlock("architect");
+  }, [score]);
 
   // Dragging follows the pointer anywhere on the page until it is released.
   useEffect(() => {
@@ -147,7 +152,7 @@ export function ArchitectureBuilder() {
           </h2>
           <p className={styles.description}>Add services, tap two to connect them and drag to arrange. Each link is checked like a real reviewer would.</p>
         </div>
-        <div className={styles.score} data-full={score === 6} aria-label={`Well-Architected score: ${score} of 6`}>
+        <div className={styles.score} data-full={score === 6} role="img" aria-label={`Well-Architected score: ${score} of 6`}>
           <svg viewBox="0 0 36 36" aria-hidden="true">
             <circle cx="18" cy="18" r="15.5" className={styles.ringBg} />
             {score > 0 && <circle cx="18" cy="18" r="15.5" className={styles.ring} strokeDasharray={`${(score / 6) * ring} ${ring}`} />}

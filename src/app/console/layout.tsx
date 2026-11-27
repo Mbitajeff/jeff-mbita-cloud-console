@@ -22,7 +22,7 @@ export default function ConsoleLayout({ children }: { children: ReactNode }) {
       <StatusTicker />
       <div className={styles.body}>
         <ConsoleSidebar />
-        <main className={styles.main}>{children}</main>
+        <main id="main" className={styles.main}>{children}</main>
       </div>
     </div>
   );

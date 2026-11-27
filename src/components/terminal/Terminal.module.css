@@ -1,0 +1,154 @@
+/* The terminal stays dark in both themes, like a real one. */
+.window {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 860px;
+  height: calc(100vh - 150px);
+  min-height: 460px;
+  overflow: hidden;
+  border: 1px solid #2c3a4d;
+  border-radius: var(--radius-lg);
+  background: rgba(9, 13, 20, 0.94);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+  color: #d5dbe2;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #1e2a39;
+}
+
+.bar span:not(.title) {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.red {
+  background: #ff5f57;
+}
+
+.yellow {
+  background: #febc2e;
+}
+
+.green {
+  background: #28c840;
+}
+
+.title {
+  margin-left: 10px;
+  font: 500 12px var(--font-mono);
+  color: #8d99a8;
+}
+
+.screen {
+  flex: 1;
+  overflow: auto;
+  padding: 14px 16px;
+  font: 400 12.5px / 1.6 var(--font-mono);
+  cursor: text;
+}
+
+.line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.line[data-tone="ok"] {
+  color: #3fd07a;
+}
+
+.line[data-tone="info"] {
+  font-weight: 700;
+  color: #6cb6ff;
+}
+
+.line[data-tone="warn"] {
+  color: #ffb84d;
+}
+
+.line[data-tone="error"] {
+  color: #ff8a80;
+}
+
+.line[data-tone="prompt"] {
+  margin-top: 6px;
+  font-weight: 700;
+  color: #3fd07a;
+}
+
+.line[data-tone="banner"] {
+  font-size: 11.5px;
+  line-height: 1.02;
+  white-space: pre;
+  overflow-wrap: normal;
+  color: #ff9900;
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.prompt {
+  flex: none;
+  font-weight: 700;
+  color: #3fd07a;
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  font: inherit;
+  color: #f2f3f3;
+  caret-color: #ff9900;
+}
+
+.hint {
+  margin: 0;
+  padding: 8px 16px;
+  border-top: 1px solid #1e2a39;
+  font-size: 11.5px;
+  color: #8d99a8;
+}
+
+.hint kbd {
+  padding: 0 5px;
+  border: 1px solid #36465a;
+  border-radius: 4px;
+  font: 600 11px var(--font-sans);
+  color: #d5dbe2;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .window {
+    height: calc(100vh - 120px);
+  }
+
+  .screen {
+    font-size: 11.5px;
+  }
+
+  .line[data-tone="banner"] {
+    font-size: 5.6px;
+  }
+}

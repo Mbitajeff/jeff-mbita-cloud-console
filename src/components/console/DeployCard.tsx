@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { unlock } from "@/lib/achievements";
 import { consoleViews } from "@/lib/consoleNav";
 import { DashboardCard } from "./DashboardCard";
 import styles from "./DeployCard.module.css";
@@ -23,6 +24,10 @@ export function DeployCard() {
   const [step, setStep] = useState(-1);
   const running = step >= 0 && step < stages.length;
   const done = step === stages.length;
+
+  useEffect(() => {
+    if (done) unlock("deployer");
+  }, [done]);
 
   useEffect(() => {
     if (!running) return;

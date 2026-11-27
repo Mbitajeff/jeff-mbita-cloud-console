@@ -18,7 +18,7 @@ export default function JourneyPage() {
       <ExperienceHeader name="Journey">
         <span className={styles.readTime}>2 minute read</span>
       </ExperienceHeader>
-      <main className={styles.wrap}>
+      <main id="main" className={styles.wrap}>
         <JourneySide />
         <div className={styles.list}>
           <JourneyIntro />

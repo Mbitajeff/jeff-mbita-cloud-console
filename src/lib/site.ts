@@ -2,7 +2,16 @@
  * Site-wide facts used across every experience.
  * Change a link or title here and it updates everywhere.
  */
+/**
+ * The public address. Vercel sets VERCEL_PROJECT_PRODUCTION_URL on every build;
+ * NEXT_PUBLIC_SITE_URL overrides it once a custom domain is attached.
+ */
+const url =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
 export const site = {
+  url,
   name: "Jeff Mbita",
   title: "Cloud Solutions Architect",
   currentRole: "Data Analyst at CCI Global",

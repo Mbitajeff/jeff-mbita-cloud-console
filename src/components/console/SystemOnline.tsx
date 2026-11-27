@@ -1,7 +1,9 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useSyncExternalStore } from "react";
 import { allCertifications } from "@/data/certifications";
+import { achievementDefs, getServerUnlocked, getUnlocked, subscribeAchievements } from "@/lib/achievements";
+import { useVisits } from "@/lib/useVisits";
 import styles from "./SystemOnline.module.css";
 
 /** What the status panel lists. A playful, clearly simulated view of the site. */
@@ -17,6 +19,9 @@ const statusRows = [
 /** The green status pill in the Console header. Opens a small status panel. */
 export function SystemOnline() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const visits = useVisits();
+  const unlocked = useSyncExternalStore(subscribeAchievements, getUnlocked, getServerUnlocked);
+  const rows = visits === null ? statusRows : [...statusRows, { name: "Visits since launch", value: visits.toLocaleString("en-US") }];
 
   return (
     <>
@@ -51,13 +56,33 @@ export function SystemOnline() {
           </button>
         </div>
         <dl className={styles.rows}>
-          {statusRows.map((row) => (
+          {rows.map((row) => (
             <div key={row.name} className={styles.row}>
               <dt>{row.name}</dt>
               <dd>{row.value}</dd>
             </div>
           ))}
         </dl>
+        <h3 className={styles.achTitle}>
+          Achievements <span>{unlocked.length}/{achievementDefs.length}</span>
+        </h3>
+        <ul className={styles.achievements}>
+          {achievementDefs.map((a) => {
+            const on = unlocked.includes(a.id);
+            return (
+              <li key={a.id} className={styles.achievement} data-on={on}>
+                <span className={styles.achName}>
+                  <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d={a.icon} />
+                  </svg>
+                  {a.title}
+                  <span className={styles.srOnly}>{on ? " (unlocked)" : " (locked)"}</span>
+                </span>
+                <span className={styles.achText}>{a.text}</span>
+              </li>
+            );
+          })}
+        </ul>
       </dialog>
     </>
   );

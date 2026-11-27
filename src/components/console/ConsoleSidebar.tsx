@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
+import { remember, unlock } from "@/lib/achievements";
 import { consoleExternal, consoleGroups, consoleViews } from "@/lib/consoleNav";
 import styles from "./ConsoleSidebar.module.css";
 
@@ -15,6 +17,13 @@ function NavIcon({ d }: { d: string }) {
 
 export function ConsoleSidebar() {
   const pathname = usePathname();
+
+  // Explorer: unlocked after visiting every Console page.
+  useEffect(() => {
+    const views = Object.values(consoleViews).map((v) => v.href);
+    if (!views.includes(pathname as (typeof views)[number])) return;
+    if (remember("console-views", pathname) >= views.length) unlock("explorer");
+  }, [pathname]);
 
   return (
     <nav aria-label="Console" className={`glass-layer ${styles.sidebar}`}>

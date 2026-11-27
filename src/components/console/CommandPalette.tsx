@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
+import { unlock } from "@/lib/achievements";
 import { searchCommands, type Command } from "@/lib/commands";
 import { toggleTheme } from "@/lib/theme";
 import styles from "./CommandPalette.module.css";
@@ -22,6 +23,7 @@ export function CommandPalette() {
     setActive(0);
     dialog.current?.showModal();
     input.current?.focus();
+    unlock("power_user");
   };
 
   const close = () => dialog.current?.close();

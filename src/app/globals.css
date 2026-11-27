@@ -40,6 +40,31 @@ svg {
   outline-offset: 2px;
 }
 
+/* Hidden until a keyboard user tabs to it, then jumps past the header. */
+.skip-link {
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  font-weight: 650;
+  color: var(--color-on-accent);
+  text-decoration: none;
+  transform: translateY(-150%);
+  transition: transform 0.15s ease;
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+/* Sticky headers must not cover the target of an in-page link. */
+main {
+  scroll-margin-top: 60px;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

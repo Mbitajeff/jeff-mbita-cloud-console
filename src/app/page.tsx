@@ -7,7 +7,7 @@ export default function LandingPage() {
   return (
     <>
       <ExperienceHeader name="Home" />
-      <main className={styles.main}>
+      <main id="main" className={styles.main}>
         <Hero />
         <ExperienceCards />
       </main>

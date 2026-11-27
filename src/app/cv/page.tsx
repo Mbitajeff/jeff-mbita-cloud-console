@@ -21,7 +21,7 @@ export default function CvPage() {
       <ExperienceHeader name="Classic CV">
         <CvNav />
       </ExperienceHeader>
-      <main className={styles.main}>
+      <main id="main" className={styles.main}>
         <Profile />
         <Experience />
         <Education />
