@@ -26,6 +26,14 @@ export function JourneySide() {
           </div>
         ))}
       </dl>
+      <a href="#people-going-places" className={styles.filmLink}>
+        <span className={styles.filmDot} aria-hidden="true">
+          <svg width="10" height="10" viewBox="0 0 24 24">
+            <path d="M8 5.5v13l11-6.5z" fill="currentColor" />
+          </svg>
+        </span>
+        Watch my 1-minute film
+      </a>
       <JourneyNav />
       <div className={styles.actions}>
         <Link href="/cv#contact" className={`${styles.button} ${styles.primary}`}>

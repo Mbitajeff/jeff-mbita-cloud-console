@@ -1,0 +1,138 @@
+.film {
+  display: grid;
+  grid-template-columns: 1.9fr 1fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.video {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  height: 240px;
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--glass-shadow);
+  color: #ffffff;
+  text-decoration: none;
+}
+
+/* Darken the bottom so the white labels stay readable on any frame. */
+.video::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.poster,
+.stillImage {
+  object-fit: cover;
+  transition: transform 0.6s var(--ease-out);
+}
+
+.poster {
+  object-position: 0% 40%;
+}
+
+.stillImage {
+  object-position: 55% 30%;
+}
+
+.video:hover .poster,
+.video:hover .stillImage {
+  transform: scale(1.03);
+}
+
+.play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin: -32px 0 0 -32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  color: #0f141a;
+  backdrop-filter: blur(8px);
+  transition:
+    transform 0.25s var(--ease-out),
+    background 0.25s ease;
+}
+
+.play svg {
+  margin-left: 3px;
+}
+
+.video:hover .play,
+.video:focus-visible .play {
+  transform: scale(1.08);
+  background: #ffffff;
+}
+
+.meta {
+  position: absolute;
+  right: 16px;
+  bottom: 14px;
+  left: 16px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.length {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.55);
+  font: 600 11.5px var(--font-mono);
+}
+
+.stillMeta {
+  font-size: 12px;
+  font-weight: 500;
+  font-style: italic;
+}
+
+.caption {
+  align-self: flex-start;
+  font: 500 11.5px / 1.5 var(--font-mono);
+  color: var(--text-4);
+  text-decoration: none;
+}
+
+.caption:hover {
+  color: var(--color-link);
+}
+
+@media (max-width: 980px) {
+  .film {
+    grid-template-columns: 1fr;
+  }
+
+  .video {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .still {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster,
+  .stillImage,
+  .play {
+    transition: none;
+  }
+}

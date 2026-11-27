@@ -62,7 +62,7 @@ export function ChapterMedia({ media }: { media: Media }) {
         </dl>
       );
 
-    // The film and the closing links get their own components.
+    // The film has its own component; the closing links come next.
     default:
       return null;
   }

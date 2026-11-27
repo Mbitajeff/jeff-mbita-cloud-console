@@ -1,5 +1,6 @@
 import type { Chapter as ChapterData } from "@/data/journey";
 import { ChapterMedia } from "./ChapterMedia";
+import { FilmCard } from "./FilmCard";
 import styles from "./Chapter.module.css";
 
 /** One chapter of the journey: the year on the left, the story on the right. */
@@ -16,8 +17,14 @@ export function Chapter({ chapter }: { chapter: ChapterData }) {
             {p}
           </p>
         ))}
-        {chapter.media && <ChapterMedia media={chapter.media} />}
-        {chapter.caption && chapter.media?.kind !== "film" && <span className={styles.caption}>{chapter.caption}</span>}
+        {chapter.media?.kind === "film" ? (
+          <FilmCard film={chapter.media} title={chapter.title} caption={chapter.caption} />
+        ) : (
+          <>
+            {chapter.media && <ChapterMedia media={chapter.media} />}
+            {chapter.caption && <span className={styles.caption}>{chapter.caption}</span>}
+          </>
+        )}
       </div>
     </article>
   );
