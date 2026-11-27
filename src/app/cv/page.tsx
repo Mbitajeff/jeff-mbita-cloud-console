@@ -1,0 +1,23 @@
+import type { Metadata } from "next";
+import { ExperienceHeader } from "@/components/ExperienceHeader";
+import { CvNav } from "@/components/cv/CvNav";
+import { Profile } from "@/components/cv/Profile";
+import styles from "./page.module.css";
+
+export const metadata: Metadata = {
+  title: "Classic CV | Jeff Mbita",
+  description: "Experience, certifications, skills and projects on one page.",
+};
+
+export default function CvPage() {
+  return (
+    <>
+      <ExperienceHeader name="Classic CV">
+        <CvNav />
+      </ExperienceHeader>
+      <main className={styles.main}>
+        <Profile />
+      </main>
+    </>
+  );
+}
