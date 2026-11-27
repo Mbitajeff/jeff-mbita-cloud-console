@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import { ExperienceHeader } from "@/components/ExperienceHeader";
+import { CommandPalette } from "@/components/console/CommandPalette";
 import { ConsoleSidebar } from "@/components/console/ConsoleSidebar";
 import { StatusTicker } from "@/components/console/StatusTicker";
 import { SystemOnline } from "@/components/console/SystemOnline";
@@ -15,6 +16,7 @@ export default function ConsoleLayout({ children }: { children: ReactNode }) {
   return (
     <div className={styles.shell}>
       <ExperienceHeader name="Cloud Console">
+        <CommandPalette />
         <SystemOnline />
       </ExperienceHeader>
       <StatusTicker />

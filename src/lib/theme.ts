@@ -16,3 +16,20 @@ export const themeInitScript = `(function () {
     document.documentElement.setAttribute("data-theme", theme);
   } catch (e) {}
 })();`;
+
+/** The theme showing right now, read from <html>. Browser only. */
+export function readTheme(): Theme {
+  return document.documentElement.getAttribute("data-theme") === "light" ? "light" : "dark";
+}
+
+/** Switches between dark and light and remembers the choice. Browser only. */
+export function toggleTheme(): Theme {
+  const next: Theme = readTheme() === "light" ? "dark" : "light";
+  document.documentElement.setAttribute("data-theme", next);
+  try {
+    localStorage.setItem(THEME_STORAGE_KEY, next);
+  } catch {
+    // storage can be blocked (private mode); the switch still works for this visit
+  }
+  return next;
+}
