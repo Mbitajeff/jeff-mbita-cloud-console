@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { ExperienceHeader } from "@/components/ExperienceHeader";
 import { CvNav } from "@/components/cv/CvNav";
+import { Experience } from "@/components/cv/Experience";
 import { Profile } from "@/components/cv/Profile";
 import styles from "./page.module.css";
 
@@ -17,6 +18,7 @@ export default function CvPage() {
       </ExperienceHeader>
       <main className={styles.main}>
         <Profile />
+        <Experience />
       </main>
     </>
   );
