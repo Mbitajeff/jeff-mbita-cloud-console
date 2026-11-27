@@ -1,0 +1,96 @@
+/*
+ * Shared controls for the Console.
+ *
+ *   .btn            base button or link styled as a button
+ *   .btn-primary    orange call to action
+ *   .btn-ghost      quiet outline
+ *   .btn-blue       link-coloured outline, for external destinations
+ *   .chip           toggle pill; use aria-pressed for its on state
+ *   .card           glass panel padding for Console sections (add with .glass)
+ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 16px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  font: 650 13px var(--font-sans);
+  color: var(--text-1);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.btn-primary {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-accent-text);
+}
+
+.btn-ghost {
+  border-color: var(--color-line);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: var(--color-hover);
+}
+
+.btn-blue {
+  border-color: color-mix(in srgb, var(--color-link) 45%, transparent);
+  color: var(--color-link);
+}
+
+.btn-blue:hover {
+  background: color-mix(in srgb, var(--color-link) 10%, transparent);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: transparent;
+  font: 500 12.5px var(--font-sans);
+  color: var(--text-2);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    color 0.15s ease;
+}
+
+.chip:hover {
+  background: var(--color-hover);
+  color: var(--text-1);
+}
+
+.chip[aria-pressed="true"] {
+  border-color: var(--color-accent-ink);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+  color: var(--text-1);
+}
+
+.card {
+  padding: 18px 20px;
+}

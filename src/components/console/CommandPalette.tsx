@@ -95,7 +95,7 @@ export function CommandPalette() {
             }}
             onKeyDown={onKeyDown}
             className={styles.input}
-            placeholder="Search pages, certificates, projects, skills..."
+            placeholder="Search pages, certificates, projects, skills, articles..."
             autoComplete="off"
             spellCheck={false}
             role="combobox"

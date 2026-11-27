@@ -1,0 +1,52 @@
+.jobs {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.title {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 650;
+  color: var(--text-1);
+}
+
+.eduTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-1);
+}
+
+.org {
+  font-size: 13px;
+  color: var(--text-3);
+}
+
+.more summary {
+  display: inline-block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--color-link);
+  cursor: pointer;
+  list-style: none;
+}
+
+.more summary::-webkit-details-marker {
+  display: none;
+}
+
+.more[open] summary {
+  margin-bottom: 8px;
+}
+
+.close,
+.more[open] .open {
+  display: none;
+}
+
+.more[open] .close {
+  display: inline;
+}

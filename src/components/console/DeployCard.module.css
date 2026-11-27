@@ -1,0 +1,110 @@
+.stages {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 28px;
+  font-size: 13px;
+  color: var(--text-4);
+  transition: color 0.2s ease;
+}
+
+.stage[data-state="run"],
+.stage[data-state="done"] {
+  color: var(--text-1);
+}
+
+.dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border: 2px solid var(--color-line);
+  border-radius: 50%;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.stage[data-state="run"] .dot {
+  border-color: var(--color-accent-ink);
+  background: var(--color-accent-ink);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-accent) 18%, transparent);
+  animation: pulse 1s ease-in-out infinite;
+}
+
+.stage[data-state="done"] .dot {
+  border-color: var(--color-ok);
+  background: var(--color-ok);
+}
+
+.name {
+  flex: 1;
+}
+
+.time {
+  font: 500 11.5px var(--font-mono);
+  color: var(--text-3);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.footer > :global(.btn) {
+  width: 100%;
+}
+
+.progress {
+  height: 4px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: var(--color-line);
+}
+
+.progress span {
+  display: block;
+  height: 100%;
+  background: var(--color-accent-ink);
+  transition: width 0.4s ease;
+}
+
+.note {
+  font: 500 12px var(--font-mono);
+  color: var(--text-3);
+}
+
+.ok {
+  color: var(--color-ok);
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+.actions > :first-child {
+  flex: 1;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage[data-state="run"] .dot {
+    animation: none;
+  }
+}

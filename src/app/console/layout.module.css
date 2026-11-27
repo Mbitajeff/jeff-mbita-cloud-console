@@ -10,7 +10,11 @@
   align-items: stretch;
 }
 
+/* Each view is a column of sections; pages return fragments and get this spacing. */
 .main {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
   flex: 1;
   min-width: 0;
   max-width: 1160px;

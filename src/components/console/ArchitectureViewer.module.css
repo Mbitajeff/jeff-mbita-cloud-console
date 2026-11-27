@@ -1,0 +1,203 @@
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.flow {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 4px 2px 8px;
+  overflow-x: auto;
+  list-style: none;
+}
+
+.step {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+}
+
+.node {
+  flex: 1 0 84px;
+  max-width: 132px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 82px;
+  padding: 8px 6px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-hover);
+  font: 600 11.5px / 1.25 var(--font-sans);
+  text-align: center;
+  color: var(--text-2);
+  cursor: pointer;
+  transition:
+    background 0.25s ease,
+    border-color 0.25s ease,
+    color 0.25s ease,
+    transform 0.25s var(--ease-out),
+    box-shadow 0.25s ease;
+}
+
+.node svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.node:hover {
+  border-color: var(--glass-line);
+  color: var(--text-1);
+}
+
+.node[data-state="picked"] {
+  border-color: var(--color-accent-ink);
+  color: var(--text-1);
+}
+
+.node[data-state="picked"] svg,
+.node[data-state="done"] svg {
+  color: var(--color-accent-ink);
+}
+
+.node[data-state="lit"] {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px -8px color-mix(in srgb, var(--color-accent) 60%, transparent);
+}
+
+.node[data-state="done"] {
+  border-color: color-mix(in srgb, var(--color-accent) 45%, transparent);
+  color: var(--text-1);
+}
+
+.link {
+  position: relative;
+  flex: 0 0 22px;
+  height: 2px;
+  overflow: hidden;
+  background: var(--color-line);
+}
+
+.link[data-state="on"] {
+  background: var(--color-accent-ink);
+}
+
+.link[data-state="go"]::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -40%;
+  width: 40%;
+  height: 100%;
+  background: var(--color-accent-ink);
+  animation: run 0.75s linear infinite;
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 96px;
+  padding: 14px 16px;
+  border: 1px solid var(--color-line);
+  border-radius: 12px;
+  background: var(--color-field);
+}
+
+.detailTop {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.kind {
+  font: 600 10.5px var(--font-mono);
+  letter-spacing: 0.08em;
+  color: var(--color-accent-ink);
+}
+
+.stepText {
+  font: 500 11px var(--font-mono);
+  color: var(--text-3);
+}
+
+.text {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.text strong {
+  color: var(--text-1);
+}
+
+.ticks {
+  display: flex;
+  gap: 4px;
+  margin-top: auto;
+}
+
+.ticks span {
+  flex: 1;
+  height: 3px;
+  border-radius: 3px;
+  background: var(--color-line);
+  transition: background 0.3s ease;
+}
+
+.ticks span[data-state="lit"],
+.ticks span[data-state="done"] {
+  background: var(--color-accent-ink);
+}
+
+.ticks span[data-state="picked"] {
+  background: var(--text-3);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.metric {
+  margin-left: auto;
+  font: 500 11.5px var(--font-mono);
+  color: var(--text-3);
+}
+
+@keyframes run {
+  to {
+    left: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .node,
+  .ticks span {
+    transition: none;
+  }
+
+  .link[data-state="go"]::after {
+    animation: none;
+  }
+}

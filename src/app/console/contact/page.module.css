@@ -1,0 +1,9 @@
+.card {
+  max-width: 640px;
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}

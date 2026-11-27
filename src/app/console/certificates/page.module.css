@@ -1,0 +1,77 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 0;
+  list-style: none;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  height: 100%;
+  padding: 16px;
+  text-decoration: none;
+}
+
+.badge {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 4px;
+  object-fit: contain;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  background: var(--color-hover);
+  font: 700 12px var(--font-mono);
+  color: var(--text-2);
+}
+
+.name {
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-1);
+}
+
+.issuer {
+  font-size: 12px;
+  color: var(--text-3);
+}
+
+.verified,
+.listed {
+  font: 700 10.5px var(--font-mono);
+  letter-spacing: 0.04em;
+}
+
+.verified {
+  color: var(--color-ok);
+}
+
+.listed {
+  color: var(--text-3);
+}
+
+.cta {
+  margin-top: auto;
+  padding-top: 6px;
+  font: 600 11px var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-4);
+  transition: color 0.15s ease;
+}
+
+.card:hover .cta {
+  color: var(--color-accent-ink);
+}
