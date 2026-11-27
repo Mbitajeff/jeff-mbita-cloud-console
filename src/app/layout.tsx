@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { site } from "@/lib/site";
 import "@/lib/fonts";
 import { themeInitScript } from "@/lib/theme";
+import { TopRightWidget } from "@/components/TopRightWidget";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -16,7 +17,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <TopRightWidget />
+        {children}
+      </body>
     </html>
   );
 }

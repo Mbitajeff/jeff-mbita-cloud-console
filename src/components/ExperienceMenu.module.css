@@ -1,0 +1,70 @@
+.root {
+  position: relative;
+}
+
+.trigger {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border-radius: var(--radius-sm);
+  color: var(--text-1);
+  cursor: pointer;
+}
+
+.trigger svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+
+/* .root > .menu outranks the shared .glass-modal rule, which sets position: relative */
+.root > .menu {
+  position: absolute;
+  top: 42px;
+  right: 0;
+  width: 210px;
+  padding: 6px;
+  animation: menu-in 0.18s var(--ease-out);
+}
+
+.menu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.item {
+  display: block;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 7px;
+  color: var(--text-2);
+  font: 600 13.5px / 38px var(--font-sans);
+  text-decoration: none;
+}
+
+.item:hover,
+.item:focus-visible {
+  background: var(--color-hover);
+  color: var(--text-1);
+}
+
+.item[aria-current="page"] {
+  background: var(--color-hover);
+  color: var(--text-1);
+  box-shadow: inset 2px 0 0 var(--color-accent-ink);
+}
+
+@keyframes menu-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
