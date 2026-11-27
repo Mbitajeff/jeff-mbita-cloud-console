@@ -1,0 +1,118 @@
+/*
+ * The glass material.
+ * A lightly tinted frosted panel, an edge that catches light at the
+ * top-left and fades around the sides, a 1px inner highlight and a
+ * soft shadow that falls away. Hover brightens the surface and edge.
+ *
+ *   .glass               main panels and cards
+ *   .glass-layer         bars and sidebars: more transparent, for depth
+ *   .glass-modal         dialogs and the command palette
+ *   .glass-interactive   add to a .glass element that is clickable
+ */
+
+:root {
+  --glass: rgba(255, 255, 255, 0.055);
+  --glass-hover: rgba(255, 255, 255, 0.085);
+  --glass-tint: rgba(15, 20, 26, 0.28);
+  --glass-layer: rgba(255, 255, 255, 0.02);
+  --glass-layer-tint: rgba(15, 20, 26, 0.42);
+  --glass-modal-tint: rgba(15, 20, 26, 0.82);
+  --glass-line: rgba(255, 255, 255, 0.1);
+  --glass-edge-hi: rgba(255, 255, 255, 0.3);
+  --glass-edge-lo: rgba(255, 255, 255, 0.06);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+  --glass-shadow: 0 1px 0 rgba(0, 0, 0, 0.35), 0 24px 48px -24px rgba(0, 0, 0, 0.7);
+  --glass-shadow-hover: 0 1px 0 rgba(0, 0, 0, 0.35), 0 28px 56px -24px rgba(0, 0, 0, 0.8);
+  --glass-blur: blur(18px) saturate(160%);
+}
+
+:root[data-theme="light"] {
+  --glass: rgba(255, 255, 255, 0.74);
+  --glass-hover: rgba(255, 255, 255, 0.95);
+  --glass-tint: rgba(255, 255, 255, 0);
+  --glass-layer: rgba(250, 250, 249, 0.72);
+  --glass-layer-tint: rgba(255, 255, 255, 0);
+  --glass-modal-tint: rgba(255, 255, 255, 0.9);
+  --glass-line: rgba(15, 20, 26, 0.09);
+  --glass-edge-hi: #ffffff;
+  --glass-edge-lo: rgba(15, 20, 26, 0.09);
+  --glass-highlight: inset 0 1px 0 #ffffff;
+  --glass-shadow: 0 1px 1px rgba(15, 20, 26, 0.03), 0 2px 6px rgba(15, 20, 26, 0.04),
+    0 16px 36px -18px rgba(15, 20, 26, 0.16);
+  --glass-shadow-hover: 0 1px 1px rgba(15, 20, 26, 0.04), 0 4px 10px rgba(15, 20, 26, 0.05),
+    0 24px 44px -20px rgba(15, 20, 26, 0.22);
+}
+
+.glass,
+.glass-modal {
+  position: relative;
+  isolation: isolate;
+  border: 1px solid transparent;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(var(--glass), var(--glass)), var(--glass-tint);
+  box-shadow: var(--glass-highlight), var(--glass-shadow);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  transition:
+    background 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+/* the light-catching edge, drawn as a 1px gradient ring */
+.glass::before,
+.glass-modal::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: 1;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(
+    160deg,
+    var(--glass-edge-hi),
+    var(--glass-edge-lo) 38%,
+    var(--glass-edge-lo) 70%,
+    var(--glass-edge-hi) 140%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0.75;
+  transition: opacity 0.2s ease;
+}
+
+.glass-interactive {
+  cursor: pointer;
+}
+
+.glass-interactive:hover {
+  background: linear-gradient(var(--glass-hover), var(--glass-hover)), var(--glass-tint);
+  box-shadow: var(--glass-highlight), var(--glass-shadow-hover);
+}
+
+.glass-interactive:hover::before {
+  opacity: 1;
+}
+
+.glass-modal {
+  border-radius: var(--radius-xl);
+  background: linear-gradient(var(--glass), var(--glass)), var(--glass-modal-tint);
+}
+
+.glass-layer {
+  background: linear-gradient(var(--glass-layer), var(--glass-layer)), var(--glass-layer-tint);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+}
+
+/* browsers without backdrop-filter get a solid, readable panel instead */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .glass,
+  .glass-modal,
+  .glass-layer {
+    background: var(--color-bg-raised);
+  }
+}
