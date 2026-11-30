@@ -33,6 +33,7 @@
 .dialog {
   width: min(520px, calc(100% - 40px));
   max-height: 88vh;
+  overflow-x: hidden; /* overflow-y alone makes x scrollable too; a 1px rounding overflow showed a stray scrollbar */
   overflow-y: auto;
   margin: auto;
   padding: 22px;
